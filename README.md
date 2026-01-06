@@ -1,36 +1,181 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MindfulEats 🌱
 
-## Getting Started
+> 本地优先的 AI 进食障碍疗愈 App - 保护隐私，陪伴你的疗愈之旅
 
-First, run the development server:
+MindfulEats 是一个专注于进食障碍疗愈的移动端应用，采用**本地优先**策略，所有数据存储在用户浏览器本地，确保隐私安全。应用设计温和、包容，像呼吸一样自然，为使用者提供一个安全、私密的疗愈空间。
+
+## ✨ 核心特性
+
+### 🔒 隐私优先
+- **本地存储**：所有聊天记录、情绪打卡数据仅存储在用户浏览器本地
+- **无后端数据库**：无需担心数据泄露，完全掌控自己的数据
+- **离线可用**：核心功能无需网络连接
+
+### 💚 疗愈功能
+
+#### 1. **当下 (Home)** - 情绪打卡与 SOS 急救
+- 温暖的问候："Hi, 朋友。今天感觉像什么天气？"
+- 情绪打卡：4 种天气图标（晴、云、雨、雷暴）记录当下情绪
+- **SOS 呼吸引导**：焦虑时的一键急救功能
+  - 4 秒吸气、4 秒呼气的循环动画
+  - 温和的视觉引导，帮助平复情绪
+
+#### 2. **倾诉 (Chat)** - 安全的树洞
+- 类似微信/WhatsApp 的简洁聊天界面
+- 模拟 AI 陪伴，提供温暖的回应
+- 所有对话记录自动保存到本地
+- "对方正在输入..." 状态提示
+
+#### 3. **洞察 (Insight)** - 正向反馈
+- **连胜统计**：显示连续打卡天数，鼓励持续使用
+- **情绪趋势图表**：可视化展示本周焦虑指数下降趋势
+- **认知重构卡片**：基于数据的正向反馈，帮助建立积极认知
+
+## 🎨 设计系统
+
+### 设计理念
+- **安全、包容、缓慢、像呼吸一样自然**
+- Mobile-first 设计，桌面端模拟手机体验（最大宽度 430px）
+
+### 色盘
+- **背景色**：`#F7F5F2` - 温暖的米白色，像纸张一样
+- **主色**：`#7D9D9C` - 莫兰迪鼠尾草绿，镇静
+- **辅助色**：`#E4DCCF` - 暖沙色
+- **文字色**：`#2C3639` - 深森林色，不使用纯黑
+- **强调/SOS色**：`#E79E85` - 柔和的陶土色，不使用刺眼的红色
+
+## 🛠️ 技术栈
+
+- **框架**：Next.js 14 (App Router)
+- **样式**：Tailwind CSS v4
+- **动画**：Framer Motion
+- **图标**：Lucide React
+- **状态管理**：React Hooks (useState)
+- **数据持久化**：LocalStorage (自定义 Hook)
+- **语言**：TypeScript
+
+## 📦 安装与运行
+
+### 前置要求
+- Node.js 18+ 
+- npm / yarn / pnpm / bun
+
+### 安装依赖
+
+```bash
+npm install
+# 或
+yarn install
+# 或
+pnpm install
+```
+
+### 开发模式
 
 ```bash
 npm run dev
-# or
+# 或
 yarn dev
-# or
+# 或
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+访问 [http://localhost:3000](http://localhost:3000) 查看应用。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 构建生产版本
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📁 项目结构
 
-To learn more about Next.js, take a look at the following resources:
+```
+mindful-eats/
+├── app/
+│   ├── globals.css          # 全局样式和设计系统变量
+│   ├── layout.tsx            # 根布局（手机模拟容器）
+│   └── page.tsx              # 主页面（路由和状态管理）
+├── components/
+│   ├── bottom-nav.tsx        # 底部导航栏
+│   ├── sos-modal.tsx         # SOS 呼吸引导模态框
+│   └── views/
+│       ├── HomeView.tsx      # 首页视图
+│       ├── ChatView.tsx      # 聊天视图
+│       └── InsightView.tsx   # 洞察视图
+├── hooks/
+│   └── use-local-storage.ts  # 本地存储 Hook
+└── lib/
+    └── utils.ts              # 工具函数
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎯 功能模块详解
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 底部导航
+- 三个 Tab：当下、倾诉、洞察
+- 固定在页面底部，毛玻璃效果
+- 选中状态使用主色高亮
 
-## Deploy on Vercel
+### 首页视图
+- **情绪打卡**：4 个可点击的天气图标，记录当下情绪
+- **SOS 按钮**：大卡片设计，点击后打开全屏呼吸引导
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 聊天视图
+- **消息气泡**：用户消息（右侧，绿色），AI 消息（左侧，白色）
+- **输入框**：自适应高度，支持多行输入
+- **本地存储**：使用 `useLocalStorage` Hook 持久化聊天记录
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 洞察视图
+- **连胜统计**：火焰图标 + 连续打卡天数
+- **趋势图表**：SVG 绘制的平滑下降曲线，展示焦虑指数改善
+- **认知重构**：引言样式卡片，提供正向反馈
+
+## 🔐 隐私与安全
+
+- ✅ 所有数据存储在浏览器 LocalStorage
+- ✅ 无后端服务器，无数据库
+- ✅ 无第三方分析工具
+- ✅ 数据完全由用户掌控
+- ⚠️ 清除浏览器数据会删除所有记录（这是本地优先的权衡）
+
+## 🚀 开发计划
+
+当前版本为 **MVP (Minimum Viable Product)**，未来可能的功能：
+
+- [ ] 真实的 AI 对话集成（可选，用户可选择是否启用）
+- [ ] 数据导出功能
+- [ ] 更多情绪打卡选项
+- [ ] 自定义呼吸节奏
+- [ ] 数据可视化增强
+- [ ] PWA 支持（离线使用）
+
+## 📝 开发说明
+
+### 设计原则
+1. **本地优先**：所有核心功能不依赖网络
+2. **隐私至上**：最小化数据收集，用户数据本地存储
+3. **温和设计**：避免刺激性的颜色和动画
+4. **移动优先**：优先考虑移动端体验
+
+### 代码规范
+- 使用 TypeScript 确保类型安全
+- 组件使用 `"use client"` 指令（Next.js App Router）
+- 遵循 React Hooks 最佳实践
+- 使用 Tailwind CSS 进行样式管理
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 📄 许可证
+
+本项目为私有项目。
+
+## 💝 致谢
+
+感谢所有为进食障碍疗愈做出贡献的人们。这个项目旨在提供一个安全、私密的工具，陪伴使用者的疗愈之旅。
+
+---
+
+**注意**：本应用不替代专业医疗建议。如有需要，请寻求专业医疗帮助。
