@@ -1,26 +1,78 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* MindfulEats Design System - 色盘变量 */
+  --color-background: #F7F5F2;      /* 温暖的米白色，像纸张一样 */
+  --color-primary: #7D9D9C;         /* 莫兰迪鼠尾草绿 - 镇静 */
+  --color-secondary: #E4DCCF;       /* 暖沙色 */
+  --color-text: #2C3639;            /* 深森林色，不要用纯黑 */
+  --color-accent: #E79E85;          /* 柔和的陶土色，不要用刺眼的红色 */
+  
+  /* 兼容 Tailwind 变量 */
+  --background: var(--color-background);
+  --foreground: var(--color-text);
+  --primary: var(--color-primary);
+  --secondary: var(--color-secondary);
+  --accent: var(--color-accent);
+  --text: var(--color-text);
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    /* 确保移动端体验流畅 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* 防止文本选择时的蓝色高亮（移动端） */
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 隐藏滚动条的工具类 */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+/* 手机模拟容器 - 桌面端样式 */
+.mobile-container {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--color-background);
+}
+
+@media (min-width: 768px) {
+  body {
+    background-color: #E8E5E0; /* 柔和的灰米色背景，模拟手机 App 周围的环境 */
+  }
+  
+  .mobile-container {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    box-shadow: 0 0 40px rgba(44, 54, 57, 0.08), 
+                0 0 80px rgba(44, 54, 57, 0.04);
+    /* 柔和的阴影，模拟手机 App 的立体感 */
+    position: relative;
+    background-color: var(--color-background);
+  }
 }
